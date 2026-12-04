@@ -1,0 +1,28 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap');
+@import 'bootstrap/dist/css/bootstrap.min.css';
+:root {
+  --coffee-dark: #3e2415;
+  --coffee: #6f4e37;
+  --coffee-light: #c8a27a;
+  --cream: #faf3ea;
+}
+
+body { background: var(--cream); color: var(--coffee-dark); }
+h1, h2, h3, .navbar-brand { font-family: 'Playfair Display', serif; }
+[id] { scroll-margin-top: 70px; }
+
+.bg-coffee { background: var(--coffee-dark) !important; }
+.text-coffee { color: var(--coffee); }
+.nav-link:hover { color: var(--coffee-light) !important; }
+
+.btn-coffee { background: var(--coffee); color: #fff; border: 0; }
+.btn-coffee:hover { background: var(--coffee-dark); color: #fff; }
+.btn-outline-coffee { border: 2px solid var(--coffee); color: var(--coffee); }
+.btn-outline-coffee:hover { background: var(--coffee); color: #fff; }
+
+.hero { background-size: cover; background-position: center; color: #fff; padding: 8rem 0; }
+
+.card { border: 0; box-shadow: 0 4px 14px rgba(62, 36, 21, 0.12); }
+.card-img-top { height: 220px; object-fit: cover; }
+.badge-coffee { background: var(--coffee-light); color: var(--coffee-dark); }
+.price { color: var(--coffee); font-weight: 700; font-size: 1.15rem; }

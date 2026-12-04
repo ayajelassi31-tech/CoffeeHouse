@@ -1,0 +1,55 @@
+<section class="py-5">
+  <div class="container" style="max-width: 480px">
+
+    <ng-container *ngIf="mode() === 'choose'">
+      <div class="text-center mb-4">
+        <h2 class="mb-2">Bienvenue chez CoffeeHouse</h2>
+        <p class="text-muted">Choisissez votre espace de connexion</p>
+      </div>
+      <div class="d-grid gap-3">
+        <button type="button" class="btn btn-coffee btn-lg py-3" (click)="setMode('admin')">Admin</button>
+        <button type="button" class="btn btn-outline-coffee btn-lg py-3" (click)="setMode('client-login')">Client</button>
+      </div>
+    </ng-container>
+
+    <ng-container *ngIf="mode() === 'admin'">
+      <h2 class="text-center mb-4">Espace Admin</h2>
+      <form #adminForm="ngForm" (ngSubmit)="submit(adminForm)" class="card card-body shadow-sm">
+        <label class="form-label" for="admin-password">Mot de passe administrateur</label>
+        <input id="admin-password" class="form-control mb-3" type="password" name="password"
+          [(ngModel)]="data.password" placeholder="Mot de passe" required autocomplete="current-password">
+        <p *ngIf="error()" class="text-danger fw-bold">{{ error() }}</p>
+        <button type="submit" class="btn btn-coffee" [disabled]="adminForm.invalid || loading()">Se connecter</button>
+        <button type="button" class="btn btn-link mt-2" (click)="setMode('choose')">Retour</button>
+      </form>
+    </ng-container>
+
+    <ng-container *ngIf="mode() === 'client-login' || mode() === 'client-signup'">
+      <h2 class="text-center mb-4">{{ mode() === 'client-login' ? 'Connexion Client' : 'Créer un compte Client' }}</h2>
+      <div class="btn-group w-100 mb-3">
+        <button type="button" class="btn" [class.btn-coffee]="mode() === 'client-login'"
+          [class.btn-outline-coffee]="mode() !== 'client-login'" (click)="setMode('client-login')">Se connecter</button>
+        <button type="button" class="btn" [class.btn-coffee]="mode() === 'client-signup'"
+          [class.btn-outline-coffee]="mode() !== 'client-signup'" (click)="setMode('client-signup')">Créer un compte</button>
+      </div>
+      <form #clientForm="ngForm" (ngSubmit)="submit(clientForm)" class="card card-body shadow-sm" novalidate>
+        <input *ngIf="mode() === 'client-signup'" class="form-control mb-3" type="text" name="nom"
+          [(ngModel)]="data.nom" placeholder="Nom complet" required minlength="3">
+        <input class="form-control mb-3" type="email" name="email" [(ngModel)]="data.email"
+          placeholder="Email" required email autocomplete="username">
+        <input class="form-control mb-3" type="password" name="password" [(ngModel)]="data.password"
+          placeholder="Mot de passe" required [minlength]="mode() === 'client-signup' ? 6 : 1"
+          [attr.autocomplete]="mode() === 'client-login' ? 'current-password' : 'new-password'">
+        <input *ngIf="mode() === 'client-signup'" class="form-control mb-3" type="password" name="confirm"
+          [(ngModel)]="data.confirm" placeholder="Confirmer le mot de passe" required autocomplete="new-password">
+        <p *ngIf="error()" class="text-danger fw-bold mb-3">{{ error() }}</p>
+        <button type="submit" class="btn btn-coffee" [disabled]="clientForm.invalid || loading()">
+          {{ mode() === 'client-login' ? 'Se connecter' : 'Créer mon compte' }}
+        </button>
+        <p *ngIf="mode() === 'client-signup'" class="text-muted small mt-3 mb-0">Mot de passe : 6 caractères minimum.</p>
+        <button type="button" class="btn btn-link mt-2" (click)="setMode('choose')">Retour au choix</button>
+      </form>
+    </ng-container>
+
+  </div>
+</section>

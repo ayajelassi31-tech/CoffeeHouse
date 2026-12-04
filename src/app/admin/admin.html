@@ -1,0 +1,53 @@
+<section class="container py-5">
+  <h1 class="mb-4">Espace administrateur</h1>
+
+  <div class="row g-3 mb-5">
+    <div class="col-md-4"><div class="card card-body text-center">
+      <div class="text-muted">Clients inscrits</div><div class="fs-2 fw-bold">{{ users().length }}</div></div></div>
+    <div class="col-md-4"><div class="card card-body text-center">
+      <div class="text-muted">Commandes</div><div class="fs-2 fw-bold">{{ orders().length }}</div></div></div>
+    <div class="col-md-4"><div class="card card-body text-center">
+      <div class="text-muted">Chiffre d'affaires</div><div class="fs-2 fw-bold price">{{ revenu | currency:'DT' }}</div></div></div>
+  </div>
+
+  <h3 class="mb-3">Commandes</h3>
+  <div class="card card-body mb-5 table-responsive">
+    <p *ngIf="orders().length === 0; else ordersTable" class="text-muted mb-0">Aucune commande pour le moment.</p>
+    <ng-template #ordersTable>
+      <table class="table align-middle mb-0">
+        <thead><tr>
+          <th>N°</th><th>Client</th><th>Téléphone</th><th>Produit</th><th>Mode</th>
+          <th>Total</th><th>Date</th><th>Statut</th><th></th>
+        </tr></thead>
+        <tbody>
+          <tr *ngFor="let o of orders(); trackBy: trackByNumero">
+            <td>{{ o.numero }}</td>
+            <td>{{ o.client }}</td>
+            <td>{{ o.tel }}</td>
+            <td>{{ o.quantite }} × {{ o.produit }}</td>
+            <td>
+              {{ o.mode }}
+              <ng-container *ngIf="o.adresse"><br><small class="text-muted">{{ o.adresse }}</small></ng-container>
+            </td>
+            <td>{{ o.total | currency:'DT' }}</td>
+            <td>{{ o.date | date:'dd/MM/yyyy HH:mm' }}</td>
+            <td>
+              <select class="form-select form-select-sm" [value]="o.statut"
+                (change)="changeStatut(o.numero, $any($event.target).value)">
+                <option *ngFor="let s of statuts" [value]="s" [selected]="s === o.statut">{{ s }}</option>
+              </select>
+            </td>
+            <td><button class="btn btn-sm btn-outline-danger" (click)="deleteOrder(o.numero)">Supprimer</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </ng-template>
+  </div>
+
+  <h3 class="mb-3">Clients</h3>
+  <div class="card card-body table-responsive">
+    <p *ngIf="users().length === 0; else usersTable" class="text-muted mb-0">Aucun client inscrit.</p>
+    <ng-template #usersTable>
+      <table class="table align-middle mb-0">
+        <thead><tr><th>Nom</th><th>Email</th><th>Inscrit le</th><th></th></tr></thead>
+        <tbody>

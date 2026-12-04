@@ -1,0 +1,41 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-coffee sticky-top shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fs-3" routerLink="/" fragment="home">CoffeeHouse</a>
+    <button class="navbar-toggler" type="button" (click)="open = !open">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" [class.show]="open">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item" *ngFor="let l of links">
+          <a class="nav-link" [routerLink]="l.path" [fragment]="l.fragment" (click)="open = false">{{ l.label }}</a>
+        </li>
+
+        <li class="nav-item position-relative ms-lg-3">
+          <button type="button" class="btn btn-link nav-link d-flex align-items-center gap-2"
+            (click)="profileOpen = !profileOpen" aria-label="Profil">
+            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="currentColor" viewBox="0 0 16 16">
+              <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/>
+              <path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1z"/>
+            </svg>
+            @if (auth.session(); as s) { <span class="small">{{ s.nom }}</span> }
+          </button>
+
+          @if (profileOpen) {
+            <div class="dropdown-menu show end-0 mt-2 shadow" style="min-width: 210px">
+              @if (auth.session(); as s) {
+                <div class="px-3 py-2 small text-muted">{{ s.email }}</div>
+                @if (auth.isAdmin()) {
+                  <a class="dropdown-item" routerLink="/admin" (click)="profileOpen = false; open = false">Espace administrateur</a>
+                }
+                <button type="button" class="dropdown-item" (click)="logout()">Se déconnecter</button>
+              } @else {
+                <a class="dropdown-item" routerLink="/login" [queryParams]="{ mode: 'choose' }"
+                  (click)="profileOpen = false; open = false">Admin / Client</a>
+              }
+            </div>
+          }
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

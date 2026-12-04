@@ -1,0 +1,39 @@
+<section class="container py-5" style="max-width: 700px">
+  <h1 class="text-center mb-4">Commander</h1>
+
+  <form #f="ngForm" (ngSubmit)="valider()" class="card card-body">
+    <input class="form-control mb-3" name="nom" [(ngModel)]="cmd.nom" placeholder="Nom complet" required>
+    <input class="form-control mb-3" name="tel" [(ngModel)]="cmd.tel" placeholder="Téléphone (8 à 10 chiffres)" required pattern="[0-9]{8,10}">
+
+    <div class="row g-2 mb-3">
+      <div class="col-8">
+        <select class="form-select" name="produit" [(ngModel)]="cmd.produitId" required>
+          <option [ngValue]="null">-- Produit --</option>
+          <option *ngFor="let p of products" [ngValue]="p.id">{{ p.nom }} ({{ p.prix | currency:'DT' }})</option>
+        </select>
+      </div>
+      <div class="col-4">
+        <input class="form-control" type="number" name="qte" [(ngModel)]="cmd.quantite" min="1" required>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="me-3" *ngFor="let m of modes">
+        <input type="radio" name="mode" [value]="m" [(ngModel)]="cmd.mode"> {{ m | titlecase }}
+      </label>
+    </div>
+
+    <div [ngSwitch]="cmd.mode">
+      <input *ngSwitchCase="'livraison'" class="form-control mb-3" name="adresse"
+        [(ngModel)]="cmd.adresse" placeholder="Adresse de livraison" required>
+      <p *ngSwitchCase="'retrait'" class="text-muted">Retrait en boutique, aucune adresse requise.</p>
+    </div>
+
+    <p class="fs-5">Total : <span class="price">{{ total | currency:'DT' }}</span></p>
+    <button type="submit" class="btn btn-coffee" [disabled]="f.invalid">Valider la commande</button>
+  </form>
+
+  <div [ngSwitch]="confirmed" class="mt-3 text-center">
+    <p *ngSwitchCase="true" class="text-success fw-bold">Commande n° {{ numero }} confirmée.</p>
+  </div>
+</section>

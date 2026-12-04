@@ -1,0 +1,21 @@
+<section class="bg-white py-5">
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-md-6">
+        <img class="img-fluid rounded shadow" src="images/about.png" alt="Notre histoire" width="500" height="100">
+      </div>
+      <div class="col-md-6">
+        <h1>À propos</h1>
+        <h3>
+          Bienvenue chez CoffeeHouse !
+        </h3>
+        <h5 class="mb-3">Depuis 2015, CoffeeHouse vous accueille dans un espace chaleureux et convivial, où chaque tasse de café est préparée avec passion. Notre objectif est de vous offrir une expérience unique à travers des cafés de qualité, soigneusement sélectionnés et fraîchement torréfiés.</h5>
+        <h5 class="mb-3"> proposons également une variété de boissons pour tous les goûts : smoothies préparés avec des fruits frais, boissons glacées et délicieuses spécialités faites maison.</h5>
+        
+        <ul class="list-unstyled">
+          <li class="mb-1" *ngFor="let v of valeurs"><span class="text-coffee fw-bold">✓</span> {{ v }}</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
